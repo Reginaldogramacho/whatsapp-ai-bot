@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: whatsapp-ai-bot
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GROQ_API_KEY
+        sync: false
+      - key: RENDER_EXTERNAL_URL
+        fromService:
+          type: web
+          name: whatsapp-ai-bot
+          property: host
+    healthCheckPath: /health
